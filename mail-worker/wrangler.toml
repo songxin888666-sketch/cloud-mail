@@ -6,36 +6,29 @@ keep_vars = true
 [observability]
 enabled = true
 
-#[[d1_databases]]
-#binding = "db"			# D1 binding name; do not change
-#database_name = ""		# D1 database name
-#database_id = ""		# D1 database id
+[[d1_databases]]
+binding = "db"
+database_name = "cloud-mail"
+database_id = "08d117fd-9217-4bd9-ac41-e9822c858c7c"
 
-#[[kv_namespaces]]
-#binding = "kv"			# KV binding name; do not change
-#id = ""					# KV namespace id
-
-#[[r2_buckets]]
-#binding = "r2"			# R2 binding name; do not change
-#bucket_name = ""		# R2 bucket name
-
-#[[send_email]]
-#name = "email"			# Cloudflare Email Sending; used first if configured
+[[kv_namespaces]]
+binding = "kv"
+id = "db0b82862d88438c8ed7ca4d8b4b4bf9"
 
 [[send_email]]
-name = "forward"		# Forward in-app mail to other verified addresses; not limited to one address
+name = "forward"
 
 [ai]
 binding = "ai"
 
 [assets]
-binding = "assets"		# Assets binding name; do not change
-directory = "./dist"	# Built Vue assets directory, default dist
+binding = "assets"
+directory = "./dist"
 not_found_handling = "single-page-application"
 run_worker_first = [ "/api/*", "/oss/*", "/static/*", "/attachments/*", "/proxy", "/realtime" ]
 
 [triggers]
-crons = ["0 * * * *"]	# Hourly cron; resetDaySendCount only runs at UTC 0
+crons = ["0 * * * *"]
 
 [[durable_objects.bindings]]
 name = "ws"
@@ -45,15 +38,9 @@ class_name = "MailHub"
 tag = "v1"
 new_sqlite_classes = ["MailHub"]
 
-
 [vars]
-#ai_model = ""			# AI model; defaults to @cf/meta/llama-3.1-8b-instruct-fast
-#analysis_cache = false			# Enable analytics cache
-#orm_log = false			# SQL logging
-#domain = []				# Mail domains; multiple allowed, e.g. ["example1.com","example2.com"]
-#admin = ""					# Admin email, e.g. admin@example.com
-#password = ""				# Admin password; used on init if the admin user does not exist
-#jwt_secret = ""			# JWT secret; any random string
+domain = ["19888989.xyz"]
+admin = "admin@19888989.xyz"
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
